@@ -103,9 +103,10 @@ builder.Services.AddAuthentication(options =>
         },
         OnTokenValidated = context =>
         {
-            var claims = context.Principal?.Claims
-                .Select(c => $"{c.Type}={c.Value}") ?? [];
-            context.Response.Headers.Append("X-Auth-Claims", string.Join("|", claims));
+            var identity = context.Principal?.Identity as ClaimsIdentity;
+            context.Response.Headers.Append("X-Auth-RoleClaimType", identity?.RoleClaimType ?? "null");
+            var isApiClient = context.Principal?.IsInRole("ApiClient") ?? false;
+            context.Response.Headers.Append("X-Auth-IsApiClient", isApiClient.ToString());
             return Task.CompletedTask;
         },
     };
