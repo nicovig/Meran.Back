@@ -67,7 +67,8 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = securityKey,
         ValidateLifetime = true,
         ClockSkew = TimeSpan.FromMinutes(1),
-        NameClaimType = ClaimTypes.NameIdentifier
+        NameClaimType = ClaimTypes.NameIdentifier,
+        RoleClaimType = "role"
     };
     options.Events = new JwtBearerEvents
     {
