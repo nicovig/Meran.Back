@@ -76,22 +76,27 @@ builder.Services.AddAuthentication(options =>
     {
         OnAuthenticationFailed = context =>
         {
-            if (builder.Environment.IsDevelopment())
-            {
-                context.Response.Headers.Append("X-Auth-Error", context.Exception.Message);
-            }
+            //if (builder.Environment.IsDevelopment())
+            //{
+            //    context.Response.Headers.Append("X-Auth-Error", context.Exception.Message);
+            //}
+            return Task.CompletedTask;
+        },
+        OnForbidden = context =>
+        {
+            context.Response.Headers.Append("X-Auth-Forbidden", "true");
             return Task.CompletedTask;
         },
         OnChallenge = context =>
         {
             context.HandleResponse();
-            if (context.AuthenticateFailure != null && builder.Environment.IsDevelopment())
-            {
-                context.Response.StatusCode = 401;
-                context.Response.ContentType = "application/json";
-                var message = context.ErrorDescription ?? context.AuthenticateFailure.Message;
-                return context.Response.WriteAsJsonAsync(new { error = message });
-            }
+            //if (context.AuthenticateFailure != null && builder.Environment.IsDevelopment())
+            //{
+            //    context.Response.StatusCode = 401;
+            //    context.Response.ContentType = "application/json";
+            //    var message = context.ErrorDescription ?? context.AuthenticateFailure.Message;
+            //    return context.Response.WriteAsJsonAsync(new { error = message });
+            //}
             return context.Response.CompleteAsync();
         }
     };
@@ -101,11 +106,11 @@ JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+//if (app.Environment.IsDevelopment())
+//{
+//    app.UseSwagger();
+//    app.UseSwaggerUI();
+//}
 
 app.UseHttpsRedirection();
 
