@@ -51,6 +51,8 @@ var audience = jwtSection.GetValue<string>("Audience") ?? "Meran.Front";
 var keyBytes = Encoding.UTF8.GetBytes(signingKey);
 var securityKey = new SymmetricSecurityKey(keyBytes);
 
+JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -94,6 +96,8 @@ builder.Services.AddAuthentication(options =>
         }
     };
 });
+
+JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
 var app = builder.Build();
 
