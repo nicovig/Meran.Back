@@ -7,7 +7,7 @@ namespace Meran.Back.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public class ApplicationsController : ControllerBase
     {
         private readonly IApplicationService _applicationService;
@@ -18,6 +18,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<List<ApplicationDto>>> GetAll(CancellationToken cancellationToken)
         {
             var result = await _applicationService.GetAllAsync(cancellationToken);
@@ -26,6 +27,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ApplicationDto>> Create(CreateApplicationRequestDto request, CancellationToken cancellationToken)
         {
             var created = await _applicationService.CreateAsync(request, cancellationToken);
@@ -33,6 +35,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpPut("{id:guid}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ApplicationDto>> Update(Guid id, UpdateApplicationRequestDto request, CancellationToken cancellationToken)
         {
             var updated = await _applicationService.UpdateAsync(id, request, cancellationToken);
@@ -45,6 +48,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
             var success = await _applicationService.DeleteAsync(id, cancellationToken);
@@ -79,6 +83,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpGet("{applicationId:guid}/features")]
+        [Authorize(Roles = "Admin,ApiClient")]
         public async Task<ActionResult<List<ApplicationFeatureDto>>> GetFeatures(Guid applicationId, CancellationToken cancellationToken)
         {
             var features = await _applicationService.GetFeaturesAsync(applicationId, cancellationToken);
@@ -91,6 +96,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpPut("{applicationId:guid}/features")]
+        [Authorize(Roles = "Admin,ApiClient")]
         public async Task<ActionResult<List<ApplicationFeatureDto>>> UpsertFeatures(Guid applicationId, UpsertApplicationFeaturesRequestDto request, CancellationToken cancellationToken)
         {
             try
@@ -110,6 +116,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpGet("{applicationId:guid}/users/{applicationUserId:guid}/subscriptions")]
+        [Authorize(Roles = "Admin,ApiClient")]
         public async Task<ActionResult<List<SubscriptionDto>>> GetSubscriptions(Guid applicationId, Guid applicationUserId, CancellationToken cancellationToken)
         {
             var subscriptions = await _applicationService.GetSubscriptionsAsync(applicationId, applicationUserId, cancellationToken);
@@ -122,6 +129,7 @@ namespace Meran.Back.Controllers
         }
 
         [HttpPost("{applicationId:guid}/users/{applicationUserId:guid}/subscriptions")]
+        [Authorize(Roles = "Admin,ApiClient")]
         public async Task<ActionResult<SubscriptionDto>> CreateSubscription(Guid applicationId, Guid applicationUserId, CreateSubscriptionRequestDto request, CancellationToken cancellationToken)
         {
             try
