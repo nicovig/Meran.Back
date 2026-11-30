@@ -59,6 +59,7 @@ builder.Services.AddAuthentication(options =>
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
 }).AddJwtBearer(options =>
 {
+    options.MapInboundClaims = false;
     options.TokenValidationParameters = new TokenValidationParameters
     {
         ValidateIssuer = true,
@@ -73,7 +74,6 @@ builder.Services.AddAuthentication(options =>
         RoleClaimType = "role",
 
     };
-    options.UseSecurityTokenValidators = true;
     options.Events = new JwtBearerEvents
     {
         OnAuthenticationFailed = context =>
@@ -100,11 +100,16 @@ builder.Services.AddAuthentication(options =>
             //    return context.Response.WriteAsJsonAsync(new { error = message });
             //}
             return context.Response.CompleteAsync();
-        }
+        },
+        OnTokenValidated = context =>
+        {
+            var claims = context.Principal?.Claims
+                .Select(c => $"{c.Type}={c.Value}") ?? [];
+            context.Response.Headers.Append("X-Auth-Claims", string.Join("|", claims));
+            return Task.CompletedTask;
+        },
     };
 });
-
-JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
 var app = builder.Build();
 
