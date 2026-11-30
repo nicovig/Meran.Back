@@ -70,8 +70,10 @@ builder.Services.AddAuthentication(options =>
         ValidateLifetime = true,
         ClockSkew = TimeSpan.FromMinutes(1),
         NameClaimType = ClaimTypes.NameIdentifier,
-        RoleClaimType = "role"
+        RoleClaimType = "role",
+
     };
+    options.UseSecurityTokenValidators = true;
     options.Events = new JwtBearerEvents
     {
         OnAuthenticationFailed = context =>
